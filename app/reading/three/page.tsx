@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AiInterpretation } from "@/components/AiInterpretation";
 import { CardBack } from "@/components/CardBack";
 import { CardFlipper } from "@/components/CardFlipper";
 import { TarotCard, TarotCardFace } from "@/components/TarotCard";
@@ -138,6 +139,14 @@ export default function ThreeCardReadingPage() {
               );
             })}
           </div>
+          <AiInterpretation
+            spread="three"
+            question={question}
+            drawn={drawn.map((d) => ({
+              cardId: d.card.id,
+              orientation: d.orientation,
+            }))}
+          />
           <div className="flex flex-wrap gap-3">
             <button
               type="button"

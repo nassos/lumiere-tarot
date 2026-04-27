@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AiInterpretation } from "@/components/AiInterpretation";
 import { CardBack } from "@/components/CardBack";
 import { CardFlipper } from "@/components/CardFlipper";
 import { TarotCard, TarotCardFace } from "@/components/TarotCard";
@@ -112,6 +113,13 @@ export default function SingleReadingPage() {
           <div className="lumiere-anim-heart">
             <TarotCard drawn={drawn} />
           </div>
+          <AiInterpretation
+            spread="single"
+            question={question}
+            drawn={[
+              { cardId: drawn.card.id, orientation: drawn.orientation },
+            ]}
+          />
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
