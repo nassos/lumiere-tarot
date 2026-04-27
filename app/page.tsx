@@ -38,14 +38,14 @@ function Hero() {
               className="inline-flex items-center justify-center gap-2 rounded-full bg-lumiere-button px-8 py-3.5 text-sm font-medium text-white shadow-glow transition hover:opacity-95"
             >
               <span className="text-lumiere-gold/90">✦</span>
-              今すぐ無料で試す
+              1枚引きで試す
               <span className="text-lumiere-gold/90">✦</span>
             </Link>
             <Link
-              href="#features"
+              href="/reading/three"
               className="inline-flex items-center justify-center rounded-full border border-lumiere-purple-300 bg-white px-8 py-3.5 text-sm font-medium text-lumiere-purple-700 transition hover:bg-lumiere-lavender-50"
             >
-              詳しく見る
+              3枚スプレッドで読む
             </Link>
           </div>
         </div>
@@ -75,10 +75,18 @@ function HeroVisual() {
         </div>
 
         <div className="flex flex-col items-center gap-4">
-          <div className="flex h-44 w-28 flex-col items-center justify-between rounded-xl border border-lumiere-purple-300/60 bg-gradient-to-br from-lumiere-lavender-100 via-white to-lumiere-pink-100 p-3 shadow-inner">
-            <span className="text-[10px] tracking-widest text-lumiere-purple-600">XVII</span>
-            <span className="font-serif text-xl text-lumiere-purple-700">星</span>
-            <span className="text-[10px] tracking-widest text-lumiere-purple-600">XVII</span>
+          <div className="relative h-48 w-32 overflow-hidden rounded-xl border-2 border-lumiere-purple-300 bg-gradient-to-br from-lumiere-lavender-100 via-white to-lumiere-pink-100 shadow-card-lg">
+            <div
+              className="absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: "url(/cards/17-star.jpg)" }}
+              aria-hidden
+            />
+            <span className="absolute left-1 top-1 z-10 rounded bg-white/85 px-1.5 py-0.5 text-[10px] tracking-widest text-lumiere-purple-700 backdrop-blur-sm">
+              XVII
+            </span>
+            <span className="absolute bottom-1 right-1 z-10 rounded bg-white/85 px-1.5 py-0.5 text-[10px] tracking-widest text-lumiere-purple-700 backdrop-blur-sm">
+              XVII
+            </span>
           </div>
           <div className="flex flex-col items-center gap-1">
             <span className="text-[11px] uppercase tracking-widest text-lumiere-rose-500">
@@ -243,11 +251,16 @@ function StepsSection() {
 
           <StepCard step="STEP 3" title="結果を見る">
             <div className="flex flex-col items-center gap-3 pt-2">
-              <div className="flex h-24 w-16 flex-col items-center justify-between rounded-md border border-lumiere-purple-300/60 bg-gradient-to-br from-lumiere-lavender-100 to-white p-2">
-                <span className="text-[8px] tracking-widest text-lumiere-purple-600">
+              <div className="relative h-28 w-20 overflow-hidden rounded-md border border-lumiere-purple-300/60 bg-gradient-to-br from-lumiere-lavender-100 to-white">
+                <div
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{ backgroundImage: "url(/cards/17-star.jpg)" }}
+                  aria-hidden
+                />
+                <span className="absolute left-0.5 top-0.5 z-10 rounded bg-white/85 px-1 py-0.5 text-[8px] tracking-widest text-lumiere-purple-700">
                   XVII
                 </span>
-                <span className="text-[10px] tracking-widest text-lumiere-purple-600">
+                <span className="absolute bottom-0.5 right-0.5 z-10 rounded bg-white/85 px-1 py-0.5 text-[8px] tracking-widest text-lumiere-purple-700">
                   XVII
                 </span>
               </div>

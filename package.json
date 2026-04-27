@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "cards:download": "node scripts/download-cards.mjs"
   },
   "dependencies": {
     "next": "15.1.6",

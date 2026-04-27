@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type { DrawnCard } from "@/lib/draw";
 
 type Props = {
@@ -24,7 +27,7 @@ export function TarotCard({ drawn, positionLabel, positionDescription }: Props) 
       )}
 
       <div className="flex items-center gap-4">
-        <CardVisual card={card} reversed={isReversed} />
+        <CardArt key={card.id} card={card} reversed={isReversed} size="sm" />
         <div className="flex flex-col gap-1">
           <h3 className="font-serif text-2xl text-lumiere-ink">
             {card.nameJa}
@@ -53,27 +56,77 @@ export function TarotCard({ drawn, positionLabel, positionDescription }: Props) 
   );
 }
 
-function CardVisual({
+export function TarotCardFace({
   card,
   reversed,
+  size = "md",
 }: {
   card: DrawnCard["card"];
   reversed: boolean;
+  size?: "md" | "lg";
 }) {
-  const roman = toRoman(card.id);
+  return <CardArt key={card.id} card={card} reversed={reversed} size={size} />;
+}
+
+function CardArt({
+  card,
+  reversed,
+  size,
+}: {
+  card: DrawnCard["card"];
+  reversed: boolean;
+  size: "sm" | "md" | "lg";
+}) {
+  const [imageOk, setImageOk] = useState(true);
+
+  const dim = {
+    sm: "h-32 w-20",
+    md: "h-44 w-28",
+    lg: "h-56 w-36",
+  }[size];
+
+  const iconSize = {
+    sm: "text-3xl",
+    md: "text-4xl",
+    lg: "text-5xl",
+  }[size];
+
+  const romanSize = size === "sm" ? "text-[9px]" : "text-[10px]";
+
   return (
     <div
-      className="flex h-32 w-20 shrink-0 flex-col items-center justify-between rounded-lg border border-lumiere-purple-300/60 bg-gradient-to-br from-lumiere-lavender-100 via-white to-lumiere-pink-100 p-2 shadow-inner"
+      className={`${dim} relative shrink-0 overflow-hidden rounded-xl border-2 border-lumiere-purple-300 bg-gradient-to-br from-lumiere-lavender-100 via-white to-lumiere-pink-100 shadow-card-lg`}
       style={{ transform: reversed ? "rotate(180deg)" : undefined }}
     >
-      <span className="text-[10px] tracking-widest text-lumiere-purple-600">
-        {roman}
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-2 text-center">
+        <span className={`${iconSize} opacity-70`} aria-hidden>
+          {card.icon}
+        </span>
+        <span className="font-serif text-[11px] leading-tight text-lumiere-purple-700">
+          {card.nameJa}
+        </span>
+      </div>
+
+      {imageOk && (
+        <img
+          src={`/cards/${card.image}`}
+          alt={card.nameJa}
+          loading="lazy"
+          decoding="async"
+          onError={() => setImageOk(false)}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
+
+      <span
+        className={`absolute left-1 top-1 z-10 rounded bg-white/85 px-1.5 py-0.5 ${romanSize} tracking-widest text-lumiere-purple-700 backdrop-blur-sm`}
+      >
+        {toRoman(card.id)}
       </span>
-      <span className="font-serif text-xs leading-tight text-lumiere-purple-700">
-        {card.nameJa}
-      </span>
-      <span className="text-[9px] tracking-widest text-lumiere-purple-600">
-        {roman}
+      <span
+        className={`absolute bottom-1 right-1 z-10 rounded bg-white/85 px-1.5 py-0.5 ${romanSize} tracking-widest text-lumiere-purple-700 backdrop-blur-sm`}
+      >
+        {toRoman(card.id)}
       </span>
     </div>
   );
