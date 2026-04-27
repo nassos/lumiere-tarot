@@ -4,11 +4,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "月夜の卓 - タロット占い",
-    template: "%s | 月夜の卓",
+    default: "Lumière Tarot - 恋の迷いに、タロットがそっと答える。",
+    template: "%s | Lumière Tarot",
   },
   description:
-    "メジャーアルカナ22枚のタロットで、今日のあなたへヒントを。1枚引きと過去・現在・未来の3枚スプレッドが選べます。",
+    "AI × 詳細解釈 + 相性鑑定対応のオンラインタロット鑑定。Lumière Tarot は、恋愛のお悩みにやさしく寄り添う、無料からはじめられるタロット占いサービスです。",
 };
 
 export default function RootLayout({
@@ -20,50 +20,84 @@ export default function RootLayout({
     <html lang="ja">
       <head>
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="star-field relative">
-        <div className="relative z-10 flex min-h-screen flex-col">
-          <header className="border-b border-white/5 backdrop-blur-sm">
-            <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
-              <Link href="/" className="font-serif text-2xl text-mystic-gold">
-                月夜の卓
-              </Link>
-              <nav className="flex items-center gap-6 text-sm text-white/70">
-                <Link href="/reading/single" className="hover:text-mystic-gold">
-                  1枚引き
-                </Link>
-                <Link href="/reading/three" className="hover:text-mystic-gold">
-                  3枚スプレッド
-                </Link>
-                <Link href="/about" className="hover:text-mystic-gold">
-                  当サイトについて
-                </Link>
-              </nav>
-            </div>
-          </header>
-
-          <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
-            {children}
-          </main>
-
-          <footer className="border-t border-white/5">
-            <div className="mx-auto flex max-w-5xl flex-col gap-2 px-6 py-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
-              <p>占いの結果は娯楽目的のものです。重要な決断は信頼できる方とご相談ください。</p>
-              <div className="flex gap-4">
-                <Link href="/terms" className="hover:text-mystic-gold">
-                  利用規約
-                </Link>
-                <Link href="/privacy" className="hover:text-mystic-gold">
-                  プライバシー
-                </Link>
-              </div>
-            </div>
-          </footer>
+      <body>
+        <div className="flex min-h-screen flex-col">
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
         </div>
       </body>
     </html>
+  );
+}
+
+function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-lumiere-lavender-100 bg-white/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
+        <Link
+          href="/"
+          className="flex items-center gap-2 font-serif text-lumiere-ink"
+        >
+          <span className="text-lumiere-gold">✦</span>
+          <span className="text-xl font-semibold tracking-wider">
+            Lumière Tarot
+          </span>
+        </Link>
+        <nav className="hidden items-center gap-7 text-sm text-lumiere-ink/70 md:flex">
+          <Link href="/#experience" className="transition hover:text-lumiere-purple-600">
+            占い体験
+          </Link>
+          <Link href="/#features" className="transition hover:text-lumiere-purple-600">
+            特徴
+          </Link>
+          <Link href="/#pricing" className="transition hover:text-lumiere-purple-600">
+            料金
+          </Link>
+          <Link href="/#faq" className="transition hover:text-lumiere-purple-600">
+            FAQ
+          </Link>
+        </nav>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/reading/single"
+            className="hidden text-sm font-medium text-lumiere-purple-600 transition hover:text-lumiere-purple-700 sm:inline"
+          >
+            ログイン
+          </Link>
+          <Link
+            href="/reading/single"
+            className="rounded-full bg-lumiere-button px-5 py-2 text-sm font-medium text-white shadow-glow transition hover:opacity-95"
+          >
+            今すぐ無料で試す
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function SiteFooter() {
+  return (
+    <footer className="border-t border-lumiere-lavender-100 bg-white/60 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-6 py-8 text-xs text-lumiere-mute md:flex-row md:justify-between">
+        <p>© 2026 Lumière Tarot — All readings are for entertainment purposes.</p>
+        <div className="flex gap-5">
+          <Link href="/about" className="hover:text-lumiere-purple-600">
+            About
+          </Link>
+          <Link href="/terms" className="hover:text-lumiere-purple-600">
+            利用規約
+          </Link>
+          <Link href="/privacy" className="hover:text-lumiere-purple-600">
+            プライバシー
+          </Link>
+        </div>
+      </div>
+    </footer>
   );
 }

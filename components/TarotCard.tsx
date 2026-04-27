@@ -11,14 +11,14 @@ export function TarotCard({ drawn, positionLabel, positionDescription }: Props) 
   const isReversed = orientation === "reversed";
 
   return (
-    <article className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-midnight-900/70 p-6 shadow-glow backdrop-blur">
+    <article className="flex flex-col gap-4 rounded-3xl border border-lumiere-lavender-100 bg-white p-6 shadow-card">
       {positionLabel && (
         <header className="flex flex-col gap-1">
-          <span className="text-xs uppercase tracking-widest text-mystic-violet">
+          <span className="text-[11px] uppercase tracking-widest text-lumiere-rose-500">
             {positionLabel}
           </span>
           {positionDescription && (
-            <span className="text-xs text-white/50">{positionDescription}</span>
+            <span className="text-xs text-lumiere-mute">{positionDescription}</span>
           )}
         </header>
       )}
@@ -26,18 +26,18 @@ export function TarotCard({ drawn, positionLabel, positionDescription }: Props) 
       <div className="flex items-center gap-4">
         <CardVisual card={card} reversed={isReversed} />
         <div className="flex flex-col gap-1">
-          <h3 className="font-serif text-2xl text-mystic-gold">
+          <h3 className="font-serif text-2xl text-lumiere-ink">
             {card.nameJa}
-            <span className="ml-2 text-sm text-white/50">{card.name}</span>
+            <span className="ml-2 text-sm text-lumiere-mute">{card.name}</span>
           </h3>
-          <p className="text-xs uppercase tracking-wider text-white/60">
+          <p className="text-xs uppercase tracking-wider text-lumiere-purple-600">
             {isReversed ? "逆位置 (Reversed)" : "正位置 (Upright)"}
           </p>
-          <ul className="mt-1 flex flex-wrap gap-2 text-[11px] text-white/70">
+          <ul className="mt-1 flex flex-wrap gap-2 text-[11px] text-lumiere-ink/70">
             {card.keywordsJa.map((kw) => (
               <li
                 key={kw}
-                className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5"
+                className="rounded-full border border-lumiere-lavender-100 bg-lumiere-pink-50 px-2 py-0.5"
               >
                 {kw}
               </li>
@@ -46,7 +46,7 @@ export function TarotCard({ drawn, positionLabel, positionDescription }: Props) 
         </div>
       </div>
 
-      <p className="text-sm leading-relaxed text-white/85">
+      <p className="text-sm leading-relaxed text-lumiere-ink/85">
         {isReversed ? card.reversed : card.upright}
       </p>
     </article>
@@ -63,16 +63,16 @@ function CardVisual({
   const roman = toRoman(card.id);
   return (
     <div
-      className="flex h-32 w-20 shrink-0 flex-col items-center justify-between rounded-lg border border-mystic-gold/40 bg-gradient-to-br from-midnight-700 via-midnight-800 to-midnight-950 p-2 shadow-inner"
+      className="flex h-32 w-20 shrink-0 flex-col items-center justify-between rounded-lg border border-lumiere-purple-300/60 bg-gradient-to-br from-lumiere-lavender-100 via-white to-lumiere-pink-100 p-2 shadow-inner"
       style={{ transform: reversed ? "rotate(180deg)" : undefined }}
     >
-      <span className="text-[10px] tracking-widest text-mystic-gold/80">
+      <span className="text-[10px] tracking-widest text-lumiere-purple-600">
         {roman}
       </span>
-      <span className="font-serif text-xs leading-tight text-white/85">
+      <span className="font-serif text-xs leading-tight text-lumiere-purple-700">
         {card.nameJa}
       </span>
-      <span className="text-[9px] tracking-widest text-mystic-gold/70">
+      <span className="text-[9px] tracking-widest text-lumiere-purple-600">
         {roman}
       </span>
     </div>

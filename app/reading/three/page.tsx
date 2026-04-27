@@ -25,34 +25,32 @@ export default function ThreeCardReadingPage() {
   }
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 py-12">
       <header className="flex flex-col gap-3">
-        <span className="text-xs uppercase tracking-widest text-mystic-violet">
-          Past · Present · Future
-        </span>
-        <h1 className="font-serif text-4xl text-mystic-gold">3枚スプレッド</h1>
-        <p className="text-sm text-white/70">
+        <span className="lumiere-divider">Past · Present · Future</span>
+        <h1 className="font-serif text-4xl text-lumiere-ink">3枚スプレッド</h1>
+        <p className="text-sm text-lumiere-ink/70">
           過去・現在・未来の3つの視点から、いま向き合っているテーマを読み解きます。
         </p>
       </header>
 
       {!drawn && !revealing && (
-        <section className="flex flex-col gap-6 rounded-2xl border border-white/10 bg-midnight-900/60 p-8">
-          <label className="flex flex-col gap-2 text-sm text-white/80">
+        <section className="flex flex-col gap-6 rounded-3xl border border-lumiere-lavender-100 bg-white p-8 shadow-card">
+          <label className="flex flex-col gap-2 text-sm text-lumiere-ink/85">
             <span>テーマを、ひとことで（任意）</span>
             <input
               type="text"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="例: 半年後に向けたキャリアの方向性"
+              placeholder="例: 半年後の二人の関係について"
               maxLength={140}
-              className="rounded-lg border border-white/10 bg-midnight-950 px-4 py-3 text-white placeholder:text-white/30 focus:border-mystic-gold/60 focus:outline-none"
+              className="rounded-xl border border-lumiere-lavender-100 bg-lumiere-pink-50 px-4 py-3 text-lumiere-ink placeholder:text-lumiere-mute focus:border-lumiere-purple-400 focus:outline-none"
             />
           </label>
           <button
             type="button"
             onClick={handleDraw}
-            className="rounded-full bg-mystic-gold px-8 py-3 font-medium text-midnight-950 shadow-glow transition hover:bg-mystic-gold/90"
+            className="rounded-full bg-lumiere-button px-8 py-3 font-medium text-white shadow-glow transition hover:opacity-95"
           >
             3枚を引く
           </button>
@@ -66,15 +64,15 @@ export default function ThreeCardReadingPage() {
             <CardBack shimmer />
             <CardBack shimmer />
           </div>
-          <p className="text-sm text-white/70">カードを並べています…</p>
+          <p className="text-sm text-lumiere-ink/70">カードを並べています…</p>
         </section>
       )}
 
       {drawn && (
         <section className="flex flex-col gap-6">
           {question && (
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-white/80">
-              <span className="mr-2 text-xs uppercase tracking-widest text-mystic-violet">
+            <div className="rounded-2xl border border-lumiere-lavender-100 bg-white/80 p-4 text-sm text-lumiere-ink/85 shadow-card">
+              <span className="mr-2 text-xs uppercase tracking-widest text-lumiere-rose-500">
                 あなたのテーマ
               </span>
               {question}
@@ -97,14 +95,14 @@ export default function ThreeCardReadingPage() {
             <button
               type="button"
               onClick={handleDraw}
-              className="rounded-full border border-mystic-gold/60 px-6 py-2 text-sm font-medium text-mystic-gold transition hover:bg-mystic-gold/10"
+              className="rounded-full border border-lumiere-purple-300 bg-white px-6 py-2 text-sm font-medium text-lumiere-purple-700 transition hover:bg-lumiere-lavender-50"
             >
               もう一度引く
             </button>
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-full border border-white/15 px-6 py-2 text-sm font-medium text-white/70 transition hover:bg-white/5"
+              className="rounded-full border border-lumiere-lavender-100 bg-white px-6 py-2 text-sm font-medium text-lumiere-mute transition hover:bg-lumiere-pink-50"
             >
               最初に戻る
             </button>

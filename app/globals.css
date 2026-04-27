@@ -4,16 +4,17 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   html,
   body {
     background:
-      radial-gradient(ellipse at top, rgba(157, 110, 224, 0.18), transparent 60%),
-      radial-gradient(ellipse at bottom, rgba(212, 180, 106, 0.10), transparent 65%),
-      #0a0817;
-    color: #f5f1e8;
+      radial-gradient(ellipse at 20% 0%, #fbe6ee 0%, transparent 45%),
+      radial-gradient(ellipse at 80% 30%, #ece1f3 0%, transparent 50%),
+      linear-gradient(180deg, #fdf3f7 0%, #f5e9f2 60%, #ece1f3 100%);
+    background-attachment: fixed;
+    color: #2f2350;
     min-height: 100%;
   }
 
@@ -27,21 +28,26 @@
   h3 {
     font-family: "Cormorant Garamond", "Noto Serif JP", serif;
     letter-spacing: 0.02em;
+    color: #2f2350;
   }
 }
 
 @layer utilities {
-  .star-field::before {
+  .lumiere-divider {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #c9a963;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+  }
+
+  .lumiere-divider::before,
+  .lumiere-divider::after {
     content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.6), transparent 50%),
-      radial-gradient(1.5px 1.5px at 70% 60%, rgba(255, 255, 255, 0.5), transparent 50%),
-      radial-gradient(1.5px 1.5px at 40% 80%, rgba(255, 255, 255, 0.4), transparent 50%),
-      radial-gradient(1px 1px at 85% 25%, rgba(255, 255, 255, 0.45), transparent 50%),
-      radial-gradient(1px 1px at 15% 70%, rgba(255, 255, 255, 0.4), transparent 50%);
-    z-index: 0;
+    height: 1px;
+    width: 2.5rem;
+    background: linear-gradient(90deg, transparent, #c9a963, transparent);
   }
 }

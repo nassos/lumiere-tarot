@@ -26,34 +26,32 @@ export default function SingleReadingPage() {
   }
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-6 py-12">
       <header className="flex flex-col gap-3">
-        <span className="text-xs uppercase tracking-widest text-mystic-violet">
-          Single Card
-        </span>
-        <h1 className="font-serif text-4xl text-mystic-gold">1枚引き</h1>
-        <p className="text-sm text-white/70">
+        <span className="lumiere-divider">Single Card</span>
+        <h1 className="font-serif text-4xl text-lumiere-ink">1枚引き</h1>
+        <p className="text-sm text-lumiere-ink/70">
           心に浮かんだ問いを軽く心の中で唱え、カードを引いてみてください。
         </p>
       </header>
 
       {!drawn && !revealing && (
-        <section className="flex flex-col gap-6 rounded-2xl border border-white/10 bg-midnight-900/60 p-8">
-          <label className="flex flex-col gap-2 text-sm text-white/80">
+        <section className="flex flex-col gap-6 rounded-3xl border border-lumiere-lavender-100 bg-white p-8 shadow-card">
+          <label className="flex flex-col gap-2 text-sm text-lumiere-ink/85">
             <span>気になっていることを、ひとことで（任意）</span>
             <input
               type="text"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="例: 今のプロジェクト、どう向き合えばいい？"
+              placeholder="例: 今のあの人との関係、どう向き合えばいい？"
               maxLength={140}
-              className="rounded-lg border border-white/10 bg-midnight-950 px-4 py-3 text-white placeholder:text-white/30 focus:border-mystic-gold/60 focus:outline-none"
+              className="rounded-xl border border-lumiere-lavender-100 bg-lumiere-pink-50 px-4 py-3 text-lumiere-ink placeholder:text-lumiere-mute focus:border-lumiere-purple-400 focus:outline-none"
             />
           </label>
           <button
             type="button"
             onClick={handleDraw}
-            className="rounded-full bg-mystic-gold px-8 py-3 font-medium text-midnight-950 shadow-glow transition hover:bg-mystic-gold/90"
+            className="rounded-full bg-lumiere-button px-8 py-3 font-medium text-white shadow-glow transition hover:opacity-95"
           >
             カードを引く
           </button>
@@ -63,15 +61,15 @@ export default function SingleReadingPage() {
       {revealing && (
         <section className="flex flex-col items-center gap-4 py-10">
           <CardBack shimmer />
-          <p className="text-sm text-white/70">カードを選んでいます…</p>
+          <p className="text-sm text-lumiere-ink/70">カードを選んでいます…</p>
         </section>
       )}
 
       {drawn && (
         <section className="flex flex-col gap-6">
           {question && (
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-white/80">
-              <span className="mr-2 text-xs uppercase tracking-widest text-mystic-violet">
+            <div className="rounded-2xl border border-lumiere-lavender-100 bg-white/80 p-4 text-sm text-lumiere-ink/85 shadow-card">
+              <span className="mr-2 text-xs uppercase tracking-widest text-lumiere-rose-500">
                 あなたの問い
               </span>
               {question}
@@ -82,14 +80,14 @@ export default function SingleReadingPage() {
             <button
               type="button"
               onClick={handleDraw}
-              className="rounded-full border border-mystic-gold/60 px-6 py-2 text-sm font-medium text-mystic-gold transition hover:bg-mystic-gold/10"
+              className="rounded-full border border-lumiere-purple-300 bg-white px-6 py-2 text-sm font-medium text-lumiere-purple-700 transition hover:bg-lumiere-lavender-50"
             >
               もう一度引く
             </button>
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-full border border-white/15 px-6 py-2 text-sm font-medium text-white/70 transition hover:bg-white/5"
+              className="rounded-full border border-lumiere-lavender-100 bg-white px-6 py-2 text-sm font-medium text-lumiere-mute transition hover:bg-lumiere-pink-50"
             >
               最初に戻る
             </button>
