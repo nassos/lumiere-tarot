@@ -1,33 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CardBack } from "@/components/CardBack";
+import { CardFlipper } from "@/components/CardFlipper";
 import { TarotCard, TarotCardFace } from "@/components/TarotCard";
 import { drawCards, type DrawnCard } from "@/lib/draw";
 
 type Phase = "idle" | "shuffling" | "revealing" | "result";
 
 const SHUFFLE_MS = 1500;
-const REVEAL_MS = 1000;
+const FLIP_DELAY_MS = 800; // 裏面が出てから flip するまでの間
+const RESULT_DELAY_MS = 2200; // revealing 開始から result へ移るまで
 
 export default function SingleReadingPage() {
   const [question, setQuestion] = useState("");
   const [drawn, setDrawn] = useState<DrawnCard | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
+  const [flipped, setFlipped] = useState(false);
 
   function handleDraw() {
     setDrawn(null);
+    setFlipped(false);
     setPhase("shuffling");
 
     setTimeout(() => {
       const [card] = drawCards(1);
       setDrawn(card);
       setPhase("revealing");
-
-      setTimeout(() => {
-        setPhase("result");
-      }, REVEAL_MS);
     }, SHUFFLE_MS);
   }
 
@@ -35,7 +35,16 @@ export default function SingleReadingPage() {
     setDrawn(null);
     setQuestion("");
     setPhase("idle");
+    setFlipped(false);
   }
+
+  useEffect(() => {
+    if (phase !== "revealing") return;
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
+    timeouts.push(setTimeout(() => setFlipped(true), FLIP_DELAY_MS));
+    timeouts.push(setTimeout(() => setPhase("result"), RESULT_DELAY_MS));
+    return () => timeouts.forEach(clearTimeout);
+  }, [phase]);
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-6 py-12">
@@ -85,7 +94,7 @@ export default function SingleReadingPage() {
       {phase === "shuffling" && <ShufflingStage />}
 
       {phase === "revealing" && drawn && (
-        <RevealingStage drawn={drawn} />
+        <RevealingStage drawn={drawn} flipped={flipped} />
       )}
 
       {phase === "result" && drawn && (
@@ -146,35 +155,53 @@ function ShufflingStage() {
   );
 }
 
-function RevealingStage({ drawn }: { drawn: DrawnCard }) {
+function RevealingStage({
+  drawn,
+  flipped,
+}: {
+  drawn: DrawnCard;
+  flipped: boolean;
+}) {
   return (
     <section className="flex flex-col items-center gap-6 py-10">
-      <div className="lumiere-perspective relative flex h-64 w-64 items-center justify-center">
-        <div className="absolute inset-0 rounded-full bg-lumiere-rose-300/60 blur-3xl lumiere-anim-glow" />
-        <Sparkles />
-        <div className="lumiere-anim-flip-in">
-          <TarotCardFace
-            card={drawn.card}
-            reversed={drawn.orientation === "reversed"}
+      <div className="relative flex items-center justify-center">
+        <div
+          className={`absolute inset-0 rounded-full bg-lumiere-rose-300/60 blur-3xl ${
+            flipped ? "lumiere-anim-glow" : "opacity-0"
+          }`}
+        />
+        <Sparkles active={flipped} />
+        <div className="lumiere-anim-card-land">
+          <CardFlipper
             size="lg"
+            flipped={flipped}
+            front={
+              <TarotCardFace
+                card={drawn.card}
+                reversed={drawn.orientation === "reversed"}
+                size="fill"
+              />
+            }
+            back={<CardBack size="fill" />}
           />
         </div>
       </div>
       <p className="text-sm tracking-widest text-lumiere-rose-500">
-        カードが選ばれました
+        {flipped ? "カードが選ばれました" : "カードを置いています…"}
       </p>
     </section>
   );
 }
 
-function Sparkles() {
+function Sparkles({ active }: { active: boolean }) {
+  if (!active) return null;
   const positions = [
-    { className: "-top-2 -left-2 text-2xl text-lumiere-gold", delay: "0.05s" },
-    { className: "-top-3 right-2 text-xl text-lumiere-rose-500", delay: "0.25s" },
-    { className: "top-1/2 -left-6 text-lg text-lumiere-purple-400", delay: "0.45s" },
-    { className: "top-1/3 -right-6 text-base text-lumiere-gold", delay: "0.6s" },
-    { className: "-bottom-2 left-4 text-xl text-lumiere-rose-400", delay: "0.35s" },
-    { className: "-bottom-3 -right-2 text-2xl text-lumiere-gold", delay: "0.15s" },
+    { className: "-top-2 -left-6 text-2xl text-lumiere-gold", delay: "0.05s" },
+    { className: "-top-3 right-0 text-xl text-lumiere-rose-500", delay: "0.25s" },
+    { className: "top-1/2 -left-10 text-lg text-lumiere-purple-400", delay: "0.45s" },
+    { className: "top-1/3 -right-10 text-base text-lumiere-gold", delay: "0.6s" },
+    { className: "-bottom-2 left-2 text-xl text-lumiere-rose-400", delay: "0.35s" },
+    { className: "-bottom-3 -right-3 text-2xl text-lumiere-gold", delay: "0.15s" },
   ] as const;
 
   return (

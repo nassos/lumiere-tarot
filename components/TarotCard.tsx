@@ -63,7 +63,7 @@ export function TarotCardFace({
 }: {
   card: DrawnCard["card"];
   reversed: boolean;
-  size?: "md" | "lg";
+  size?: "md" | "lg" | "fill";
 }) {
   return <CardArt key={card.id} card={card} reversed={reversed} size={size} />;
 }
@@ -75,7 +75,7 @@ function CardArt({
 }: {
   card: DrawnCard["card"];
   reversed: boolean;
-  size: "sm" | "md" | "lg";
+  size: "sm" | "md" | "lg" | "fill";
 }) {
   const [imageOk, setImageOk] = useState(true);
 
@@ -83,12 +83,14 @@ function CardArt({
     sm: "h-32 w-20",
     md: "h-44 w-28",
     lg: "h-56 w-36",
+    fill: "h-full w-full",
   }[size];
 
   const iconSize = {
     sm: "text-3xl",
     md: "text-4xl",
     lg: "text-5xl",
+    fill: "text-4xl",
   }[size];
 
   const romanSize = size === "sm" ? "text-[9px]" : "text-[10px]";

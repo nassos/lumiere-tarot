@@ -83,6 +83,33 @@
   .lumiere-anim-pulse-ring {
     animation: lumiere-pulse-ring 1.6s ease-out infinite;
   }
+  .lumiere-anim-card-land {
+    animation: lumiere-card-land 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  }
+
+  /* 3D flip card */
+  .lumiere-card-flipper {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateY(180deg);
+    transition: transform 0.85s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  .lumiere-card-flipper[data-flipped="true"] {
+    transform: rotateY(0deg);
+  }
+  .lumiere-card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lumiere-card-face--back {
+    transform: rotateY(180deg);
+  }
 }
 
 @keyframes lumiere-shuffle-a {
@@ -177,5 +204,15 @@
   100% {
     opacity: 0;
     transform: scale(1.4);
+  }
+}
+@keyframes lumiere-card-land {
+  0% {
+    opacity: 0;
+    transform: translateY(-32px) scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }

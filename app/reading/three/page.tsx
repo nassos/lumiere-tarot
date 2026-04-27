@@ -1,32 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CardBack } from "@/components/CardBack";
+import { CardFlipper } from "@/components/CardFlipper";
 import { TarotCard, TarotCardFace } from "@/components/TarotCard";
 import { drawCards, THREE_CARD_POSITIONS, type DrawnCard } from "@/lib/draw";
 
 type Phase = "idle" | "shuffling" | "revealing" | "result";
 
 const SHUFFLE_MS = 1500;
-const REVEAL_MS = 1700;
+// 各カードがめくれる時刻（revealing 開始からの経過 ms）
+const FLIP_AT = [900, 2100, 3300] as const;
+const RESULT_AT = 4700;
+const LABELS = ["過去", "現在", "未来"] as const;
 
 export default function ThreeCardReadingPage() {
   const [question, setQuestion] = useState("");
   const [drawn, setDrawn] = useState<DrawnCard[] | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
+  const [flipped, setFlipped] = useState<boolean[]>([false, false, false]);
 
   function handleDraw() {
     setDrawn(null);
+    setFlipped([false, false, false]);
     setPhase("shuffling");
 
     setTimeout(() => {
       setDrawn(drawCards(3));
       setPhase("revealing");
-
-      setTimeout(() => {
-        setPhase("result");
-      }, REVEAL_MS);
     }, SHUFFLE_MS);
   }
 
@@ -34,7 +36,26 @@ export default function ThreeCardReadingPage() {
     setDrawn(null);
     setQuestion("");
     setPhase("idle");
+    setFlipped([false, false, false]);
   }
+
+  useEffect(() => {
+    if (phase !== "revealing") return;
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
+    FLIP_AT.forEach((at, idx) => {
+      timeouts.push(
+        setTimeout(() => {
+          setFlipped((prev) => {
+            const next = [...prev];
+            next[idx] = true;
+            return next;
+          });
+        }, at),
+      );
+    });
+    timeouts.push(setTimeout(() => setPhase("result"), RESULT_AT));
+    return () => timeouts.forEach(clearTimeout);
+  }, [phase]);
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 py-12">
@@ -83,7 +104,9 @@ export default function ThreeCardReadingPage() {
 
       {phase === "shuffling" && <ShufflingStage />}
 
-      {phase === "revealing" && drawn && <RevealingStage drawn={drawn} />}
+      {phase === "revealing" && drawn && (
+        <RevealingStage drawn={drawn} flipped={flipped} />
+      )}
 
       {phase === "result" && drawn && (
         <section className="flex flex-col gap-6">
@@ -158,39 +181,58 @@ function ShufflingStage() {
   );
 }
 
-function RevealingStage({ drawn }: { drawn: DrawnCard[] }) {
-  const labels = ["過去", "現在", "未来"];
+function RevealingStage({
+  drawn,
+  flipped,
+}: {
+  drawn: DrawnCard[];
+  flipped: boolean[];
+}) {
   return (
-    <section className="flex flex-col items-center gap-6 py-10">
-      <div className="lumiere-perspective relative flex min-h-[18rem] w-full items-center justify-center">
-        <div className="grid w-full max-w-3xl grid-cols-3 place-items-center gap-3 px-2 md:gap-6">
-          {drawn.map((d, i) => (
-            <div key={i} className="relative flex flex-col items-center gap-3">
-              <div
-                className="absolute inset-0 rounded-full bg-lumiere-rose-300/50 blur-3xl lumiere-anim-glow"
-                style={{ animationDelay: `${i * 0.35}s` }}
+    <section className="flex flex-col items-center gap-8 py-10">
+      <div className="grid w-full max-w-3xl grid-cols-3 place-items-center gap-3 px-2 md:gap-8">
+        {drawn.map((d, i) => (
+          <div key={i} className="relative flex flex-col items-center gap-3">
+            <div
+              className={`absolute inset-x-0 top-0 mx-auto h-44 w-32 rounded-full bg-lumiere-rose-300/60 blur-3xl ${
+                flipped[i] ? "lumiere-anim-glow" : "opacity-0"
+              }`}
+            />
+            <div
+              className="lumiere-anim-card-land"
+              style={{ animationDelay: `${i * 200}ms` }}
+            >
+              <CardFlipper
+                size="md"
+                flipped={flipped[i]}
+                front={
+                  <TarotCardFace
+                    card={d.card}
+                    reversed={d.orientation === "reversed"}
+                    size="fill"
+                  />
+                }
+                back={<CardBack size="fill" />}
               />
-              <div
-                className="lumiere-anim-flip-in"
-                style={{ animationDelay: `${i * 0.35}s` }}
-              >
-                <TarotCardFace
-                  card={d.card}
-                  reversed={d.orientation === "reversed"}
-                />
-              </div>
-              <span
-                className="text-[11px] uppercase tracking-widest text-lumiere-rose-500 opacity-0 lumiere-anim-flip-in"
-                style={{ animationDelay: `${i * 0.35 + 0.4}s` }}
-              >
-                {labels[i]}
-              </span>
             </div>
-          ))}
-        </div>
+            <span
+              className={`text-[11px] uppercase tracking-widest transition duration-500 ${
+                flipped[i]
+                  ? "text-lumiere-rose-500 opacity-100"
+                  : "text-lumiere-mute opacity-50"
+              }`}
+            >
+              {LABELS[i]}
+            </span>
+          </div>
+        ))}
       </div>
       <p className="text-sm tracking-widest text-lumiere-rose-500">
-        3枚のカードが選ばれました
+        {flipped[2]
+          ? "3枚すべて開きました"
+          : flipped[0] || flipped[1]
+            ? "次のカードを開きます…"
+            : "カードを並べました。一枚ずつ開きます…"}
       </p>
     </section>
   );

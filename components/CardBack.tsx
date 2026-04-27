@@ -1,17 +1,28 @@
+type Size = "sm" | "md" | "lg" | "fill";
+
 type Props = {
-  size?: "sm" | "md";
+  size?: Size;
   shimmer?: boolean;
+  className?: string;
 };
 
-export function CardBack({ size = "md", shimmer = false }: Props) {
-  const dim = size === "sm" ? "h-32 w-20" : "h-44 w-28";
+const DIM: Record<Size, string> = {
+  sm: "h-32 w-20",
+  md: "h-44 w-28",
+  lg: "h-56 w-36",
+  fill: "h-full w-full",
+};
 
+export function CardBack({ size = "md", shimmer = false, className = "" }: Props) {
   return (
     <div
-      className={`${dim} relative flex shrink-0 items-center justify-center rounded-lg border border-lumiere-purple-300/50 bg-gradient-to-br from-lumiere-lavender-100 via-white to-lumiere-pink-100 shadow-card ${shimmer ? "animate-pulse" : ""}`}
-    >
-      <div className="absolute inset-2 rounded-md border border-lumiere-purple-300/30" />
-      <span className="font-serif text-2xl text-lumiere-gold">✦</span>
-    </div>
+      className={`${DIM[size]} relative shrink-0 overflow-hidden rounded-xl border-2 border-lumiere-purple-300 bg-lumiere-purple-700 shadow-card-lg ${shimmer ? "animate-pulse" : ""} ${className}`}
+      style={{
+        backgroundImage: "url(/cards/back.svg)",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+      aria-hidden
+    />
   );
 }
