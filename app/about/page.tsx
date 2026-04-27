@@ -20,6 +20,9 @@ export default function AboutPage() {
           1枚引きで今日のヒントを得たり、過去・現在・未来の3枚スプレッドで自分のテーマを見つめ直したりできます。
         </p>
         <p>
+          各カードの基本解釈に加えて、「AI で個別の解釈を読む」機能では、あなたの問いに合わせて AI（大規模言語モデル）がパーソナルな解釈を書き起こします。AI による出力であり、人間の鑑定士による鑑定ではありません。
+        </p>
+        <p>
           解釈はあくまで娯楽目的のものであり、占いの結果が将来や事実を保証するものではありません。
           重要な判断は、信頼できる方への相談や専門家の助言と組み合わせてご検討ください。
         </p>
@@ -28,9 +31,12 @@ export default function AboutPage() {
 
       <section className="rounded-3xl border border-lumiere-lavender-100 bg-lumiere-card-feature p-6 text-sm text-lumiere-ink/75 shadow-card">
         <h2 className="mb-2 font-serif text-xl text-lumiere-ink">使い方</h2>
-        <ul className="list-disc pl-5">
+        <ul className="list-disc space-y-1 pl-5">
           <li>1枚引き: 今日の流れや一つの問いに、短いヒントが欲しいときに。</li>
           <li>3枚スプレッド: 一つのテーマを、過去・現在・未来の三方向から読みたいときに。</li>
+          <li>
+            AI で個別の解釈を読む: カードを引いたあとに表示されるボタンから、あなたの問いに沿った個別解釈を生成します。
+          </li>
         </ul>
       </section>
     </div>

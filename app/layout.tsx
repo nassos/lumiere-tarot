@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | Lumière Tarot",
   },
   description:
-    "AI × 詳細解釈 + 相性鑑定対応のオンラインタロット鑑定。Lumière Tarot は、恋愛のお悩みにやさしく寄り添う、無料からはじめられるタロット占いサービスです。",
+    "Lumière Tarot は、メジャーアルカナ22枚で気軽に楽しめる無料のオンラインタロット占い。AI による個別解釈であなたの問いに寄り添う、やさしい鑑定をお届けします。",
 };
 
 export const viewport: Viewport = {
