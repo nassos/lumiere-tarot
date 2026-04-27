@@ -9,12 +9,14 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "cards:download": "node scripts/download-cards.mjs",
-    "compare:models": "tsx scripts/compare-models.ts"
+    "compare:models": "tsx scripts/compare-models.ts",
+    "compare:openai": "tsx scripts/compare-openai.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.91.1",
     "@next/third-parties": "^16.2.4",
     "next": "15.1.6",
+    "openai": "^6.34.0",
     "react": "19.0.0",
     "react-dom": "19.0.0"
   },

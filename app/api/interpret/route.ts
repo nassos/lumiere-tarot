@@ -1,16 +1,13 @@
-import Anthropic from "@anthropic-ai/sdk";
+import OpenAI from "openai";
 import { NextResponse, type NextRequest } from "next/server";
-import { buildMessages, type DrawnCardInput } from "@/lib/prompt";
+import { buildOpenAIRequest, type DrawnCardInput } from "@/lib/prompt";
 import { ALL_CARDS } from "@/lib/cards";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const MODEL_ID =
-  (process.env.LUMIERE_INTERPRET_MODEL as
-    | "claude-haiku-4-5"
-    | "claude-sonnet-4-6"
-    | undefined) ?? "claude-haiku-4-5";
+const MODEL_ID = process.env.LUMIERE_INTERPRET_MODEL ?? "gpt-5.4-mini";
+const BASE_URL = process.env.OPENAI_BASE_URL;
 
 const MAX_OUTPUT_TOKENS = 800;
 const MAX_QUESTION_LEN = 200;
@@ -59,7 +56,7 @@ function parseBody(body: unknown): ParsedBody | { error: string } {
 }
 
 export async function POST(req: NextRequest) {
-  if (!process.env.ANTHROPIC_API_KEY) {
+  if (!process.env.OPENAI_API_KEY) {
     return NextResponse.json(
       { error: "server is not configured" },
       { status: 503 },
@@ -78,32 +75,31 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: parsed.error }, { status: 400 });
   }
 
-  const { system, messages } = buildMessages(parsed);
-  const client = new Anthropic();
-
-  const stream = client.messages.stream({
-    model: MODEL_ID,
-    max_tokens: MAX_OUTPUT_TOKENS,
-    system,
-    messages,
+  const { messages } = buildOpenAIRequest(parsed);
+  const client = new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY,
+    ...(BASE_URL ? { baseURL: BASE_URL } : {}),
   });
 
   const encoder = new TextEncoder();
   const body = new ReadableStream<Uint8Array>({
     async start(controller) {
       try {
-        for await (const event of stream) {
-          if (
-            event.type === "content_block_delta" &&
-            event.delta.type === "text_delta"
-          ) {
-            controller.enqueue(encoder.encode(event.delta.text));
-          }
+        const stream = await client.chat.completions.create({
+          model: MODEL_ID,
+          max_completion_tokens: MAX_OUTPUT_TOKENS,
+          messages,
+          stream: true,
+        });
+
+        for await (const chunk of stream) {
+          const delta = chunk.choices[0]?.delta?.content;
+          if (delta) controller.enqueue(encoder.encode(delta));
         }
         controller.close();
       } catch (err) {
         const message =
-          err instanceof Anthropic.APIError
+          err instanceof OpenAI.APIError
             ? `[error] ${err.status ?? "?"}: ${err.message}`
             : "[error] interpretation failed";
         controller.enqueue(encoder.encode(`\n\n${message}\n`));

@@ -1,4 +1,5 @@
-import Anthropic from "@anthropic-ai/sdk";
+import type Anthropic from "@anthropic-ai/sdk";
+import type OpenAI from "openai";
 import { ALL_CARDS, type Orientation } from "@/lib/cards";
 
 export type DrawnCardInput = {
@@ -60,7 +61,7 @@ function escapeForXml(text: string): string {
     .replace(/>/g, "&gt;");
 }
 
-function buildUserMessage(
+export function buildUserMessage(
   question: string,
   drawn: DrawnCardInput[],
   spread: "single" | "three",
@@ -94,7 +95,11 @@ export type BuildMessagesArgs = {
   spread: "single" | "three";
 };
 
-export function buildMessages({
+/**
+ * Anthropic Messages API 用に system[] と messages[] を組み立てる。
+ * カード辞書ブロックに cache_control を付与（prefix 不変性に従う配置）。
+ */
+export function buildAnthropicRequest({
   question,
   drawn,
   spread,
@@ -102,23 +107,39 @@ export function buildMessages({
   system: Anthropic.TextBlockParam[];
   messages: Anthropic.MessageParam[];
 } {
-  const system: Anthropic.TextBlockParam[] = [
-    { type: "text", text: SYSTEM_PROMPT },
-    {
-      type: "text",
-      text: CARDS_REFERENCE,
-      cache_control: { type: "ephemeral" },
-    },
-  ];
-
-  const messages: Anthropic.MessageParam[] = [
-    {
-      role: "user",
-      content: buildUserMessage(question, drawn, spread),
-    },
-  ];
-
-  return { system, messages };
+  return {
+    system: [
+      { type: "text", text: SYSTEM_PROMPT },
+      {
+        type: "text",
+        text: CARDS_REFERENCE,
+        cache_control: { type: "ephemeral" },
+      },
+    ],
+    messages: [
+      { role: "user", content: buildUserMessage(question, drawn, spread) },
+    ],
+  };
 }
 
-export const PROMPT_VERSION = "v1-2026-04-27";
+/**
+ * OpenAI / OpenAI 互換 (Ollama, vLLM, LM Studio) 用に messages[] を組み立てる。
+ * OpenAI は自動 prompt caching (≥1024 tokens の prefix を 10% 価格で再利用) なので
+ * 特別なフラグは不要。system + cards reference を 1 つの system message に統合する。
+ */
+export function buildOpenAIRequest({
+  question,
+  drawn,
+  spread,
+}: BuildMessagesArgs): {
+  messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[];
+} {
+  return {
+    messages: [
+      { role: "system", content: `${SYSTEM_PROMPT}\n\n${CARDS_REFERENCE}` },
+      { role: "user", content: buildUserMessage(question, drawn, spread) },
+    ],
+  };
+}
+
+export const PROMPT_VERSION = "v2-2026-04-27";

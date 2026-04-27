@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 import Anthropic from "@anthropic-ai/sdk";
-import { buildMessages, PROMPT_VERSION, type DrawnCardInput } from "@/lib/prompt";
+import { buildAnthropicRequest, PROMPT_VERSION, type DrawnCardInput } from "@/lib/prompt";
 
 type Sample = {
   label: string;
@@ -39,7 +39,7 @@ async function runOne(
   sample: Sample,
   iteration: number,
 ) {
-  const { system, messages } = buildMessages({
+  const { system, messages } = buildAnthropicRequest({
     question: sample.question,
     drawn: sample.drawn,
     spread: sample.spread,
