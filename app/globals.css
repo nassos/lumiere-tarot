@@ -19,14 +19,14 @@
   }
 
   body {
-    font-family: "Noto Sans JP", system-ui, sans-serif;
+    font-family: var(--font-noto-sans-jp), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
   h1,
   h2,
   h3 {
-    font-family: "Cormorant Garamond", "Noto Serif JP", serif;
+    font-family: var(--font-cormorant), var(--font-noto-serif-jp), serif;
     letter-spacing: 0.02em;
     color: #2f2350;
   }
@@ -214,5 +214,30 @@
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumiere-anim-shuffle-a,
+  .lumiere-anim-shuffle-b,
+  .lumiere-anim-shuffle-c,
+  .lumiere-anim-flip-in,
+  .lumiere-anim-glow,
+  .lumiere-anim-sparkle,
+  .lumiere-anim-heart,
+  .lumiere-anim-pulse-ring,
+  .lumiere-anim-card-land {
+    animation: none !important;
+  }
+  .lumiere-card-flipper {
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

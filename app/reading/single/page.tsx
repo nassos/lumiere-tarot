@@ -74,11 +74,13 @@ export default function SingleReadingPage() {
             <span>気になっていることを、ひとことで（任意）</span>
             <input
               type="text"
+              name="question"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="例: 今のあの人との関係、どう向き合えばいい？"
+              placeholder="例: 今のあの人との関係、どう向き合えば…"
               maxLength={140}
-              className="rounded-xl border border-lumiere-lavender-100 bg-lumiere-pink-50 px-4 py-3 text-lumiere-ink placeholder:text-lumiere-mute focus:border-lumiere-purple-400 focus:outline-none"
+              autoComplete="off"
+              className="rounded-xl border border-lumiere-lavender-100 bg-lumiere-pink-50 px-4 py-3 text-lumiere-ink placeholder:text-lumiere-mute focus:border-lumiere-purple-400 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lumiere-purple-400 focus-visible:ring-offset-2"
             />
           </label>
           <button

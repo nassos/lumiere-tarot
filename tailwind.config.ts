@@ -45,8 +45,16 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["'Cormorant Garamond'", "'Noto Serif JP'", "serif"],
-        sans: ["'Noto Sans JP'", "system-ui", "sans-serif"],
+        serif: [
+          "var(--font-cormorant)",
+          "var(--font-noto-serif-jp)",
+          "serif",
+        ],
+        sans: [
+          "var(--font-noto-sans-jp)",
+          "system-ui",
+          "sans-serif",
+        ],
       },
       boxShadow: {
         card: "0 8px 32px -12px rgba(133, 104, 184, 0.18)",

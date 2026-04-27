@@ -1,6 +1,28 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { Cormorant_Garamond, Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
 import "./globals.css";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const notoSansJP = Noto_Sans_JP({
+  weight: ["400", "500", "700"],
+  variable: "--font-noto-sans-jp",
+  display: "swap",
+  preload: false,
+});
+
+const notoSerifJP = Noto_Serif_JP({
+  weight: ["500", "600", "700"],
+  variable: "--font-noto-serif-jp",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   title: {
@@ -11,23 +33,32 @@ export const metadata: Metadata = {
     "AI × 詳細解釈 + 相性鑑定対応のオンラインタロット鑑定。Lumière Tarot は、恋愛のお悩みにやさしく寄り添う、無料からはじめられるタロット占いサービスです。",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#fdf3f7",
+};
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja">
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      lang="ja"
+      className={`${cormorant.variable} ${notoSansJP.variable} ${notoSerifJP.variable}`}
+    >
       <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-lumiere-purple-700 focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+        >
+          メインコンテンツへスキップ
+        </a>
         <div className="flex min-h-screen flex-col">
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main id="main" className="flex-1">
+            {children}
+          </main>
           <SiteFooter />
         </div>
       </body>
