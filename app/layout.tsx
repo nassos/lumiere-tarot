@@ -107,12 +107,6 @@ function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             href="/reading/single"
-            className="hidden text-sm font-medium text-lumiere-purple-600 transition hover:text-lumiere-purple-700 sm:inline"
-          >
-            ログイン
-          </Link>
-          <Link
-            href="/reading/single"
             className="rounded-full bg-lumiere-button px-5 py-2 text-sm font-medium text-white shadow-glow transition hover:opacity-95"
           >
             今すぐ無料で試す
