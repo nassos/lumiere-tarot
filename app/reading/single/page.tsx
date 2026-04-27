@@ -111,7 +111,7 @@ export default function SingleReadingPage() {
             </div>
           )}
           <div className="lumiere-anim-heart">
-            <TarotCard drawn={drawn} />
+            <TarotCard drawn={drawn} imageSize="lg" />
           </div>
           <AiInterpretation
             spread="single"

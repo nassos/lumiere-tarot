@@ -8,11 +8,18 @@ type Props = {
   drawn: DrawnCard;
   positionLabel?: string;
   positionDescription?: string;
+  imageSize?: "sm" | "md" | "lg";
 };
 
-export function TarotCard({ drawn, positionLabel, positionDescription }: Props) {
+export function TarotCard({
+  drawn,
+  positionLabel,
+  positionDescription,
+  imageSize = "md",
+}: Props) {
   const { card, orientation } = drawn;
   const isReversed = orientation === "reversed";
+  const stackOnMobile = imageSize !== "sm";
 
   return (
     <article className="flex flex-col gap-4 rounded-3xl border border-lumiere-lavender-100 bg-white p-6 shadow-card">
@@ -27,8 +34,14 @@ export function TarotCard({ drawn, positionLabel, positionDescription }: Props) 
         </header>
       )}
 
-      <div className="flex items-center gap-4">
-        <CardArt key={card.id} card={card} reversed={isReversed} size="sm" />
+      <div
+        className={
+          stackOnMobile
+            ? "flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-6"
+            : "flex items-center gap-4"
+        }
+      >
+        <CardArt key={card.id} card={card} reversed={isReversed} size={imageSize} />
         <div className="flex flex-col gap-1">
           <h3 className="font-serif text-2xl text-lumiere-ink">
             {card.nameJa}
@@ -82,15 +95,15 @@ function CardArt({
 
   const dim = {
     sm: "h-32 w-20",
-    md: "h-44 w-28",
-    lg: "h-56 w-36",
+    md: "h-56 w-36",
+    lg: "h-80 w-52",
     fill: "h-full w-full",
   }[size];
 
   const iconSize = {
     sm: "text-3xl",
-    md: "text-4xl",
-    lg: "text-5xl",
+    md: "text-5xl",
+    lg: "text-6xl",
     fill: "text-4xl",
   }[size];
 
