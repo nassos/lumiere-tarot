@@ -1,7 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Cormorant_Garamond, Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://lumiere-tarot.example.com";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -25,6 +32,7 @@ const notoSerifJP = Noto_Serif_JP({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Lumière Tarot - 恋の迷いに、タロットがそっと答える。",
     template: "%s | Lumière Tarot",
@@ -61,6 +69,7 @@ export default function RootLayout({
           </main>
           <SiteFooter />
         </div>
+        {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
       </body>
     </html>
   );
@@ -119,7 +128,10 @@ function SiteFooter() {
     <footer className="border-t border-lumiere-lavender-100 bg-white/60 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-6 py-8 text-xs text-lumiere-mute md:flex-row md:justify-between">
         <p>© 2026 Lumière Tarot — All readings are for entertainment purposes.</p>
-        <div className="flex gap-5">
+        <div className="flex flex-wrap justify-center gap-5">
+          <Link href="/cards" className="hover:text-lumiere-purple-600">
+            カード一覧
+          </Link>
           <Link href="/about" className="hover:text-lumiere-purple-600">
             About
           </Link>

@@ -306,3 +306,20 @@ export const ALL_CARDS: readonly Card[] = MAJOR_ARCANA;
 export function findCard(id: number): Card | undefined {
   return ALL_CARDS.find((card) => card.id === id);
 }
+
+export function cardSlug(card: Card): string {
+  return card.image.replace(/^\d+-/, "").replace(/\.jpg$/, "");
+}
+
+export function findCardBySlug(slug: string): Card | undefined {
+  return ALL_CARDS.find((card) => cardSlug(card) === slug);
+}
+
+const ROMAN_NUMERALS = [
+  "0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI",
+  "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI",
+] as const;
+
+export function cardRoman(card: Card): string {
+  return ROMAN_NUMERALS[card.id] ?? String(card.id);
+}
