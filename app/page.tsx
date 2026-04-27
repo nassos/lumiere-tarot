@@ -28,9 +28,9 @@ function Hero() {
             答える。
           </h1>
           <p className="max-w-md text-base leading-relaxed text-lumiere-ink/70">
-            AI × 詳細解釈 + 相性鑑定対応。
+            AI による個別解釈であなたの問いに寄り添う、
             <br />
-            カードの示すヒントを丁寧にあなたへお届けします。
+            やさしいオンラインタロット占い。
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
@@ -97,14 +97,16 @@ function HeroVisual() {
           </div>
           <div className="flex flex-col items-center gap-1">
             <span className="text-[11px] uppercase tracking-widest text-lumiere-rose-500">
-              The Star · 恋愛運
+              The Star · 希望
             </span>
-            <span className="font-serif text-3xl text-lumiere-purple-700">92%</span>
+            <span className="px-2 text-center font-serif text-base text-lumiere-purple-700">
+              未来に光が差す予感
+            </span>
           </div>
         </div>
 
         <div className="w-full rounded-full bg-lumiere-button py-2 text-center text-xs font-medium text-white">
-          詳しい鑑定を見る
+          詳しい解釈を読む
         </div>
       </article>
     </div>
@@ -116,7 +118,7 @@ function ProblemSection() {
     { title: "恋愛で\n迷っている", icon: "♡" },
     { title: "気持ちが\n分からない", icon: "?" },
     { title: "進展に\n迷っている", icon: "→" },
-    { title: "相性が\n知りたい", icon: "∞" },
+    { title: "自分の道を\n見直したい", icon: "✦" },
   ];
 
   return (
@@ -280,8 +282,7 @@ function StepsSection() {
               <span className="text-[11px] uppercase tracking-widest text-lumiere-purple-700">
                 THE STAR
               </span>
-              <span className="text-xs text-lumiere-ink/60">恋愛運</span>
-              <span className="font-serif text-2xl text-lumiere-rose-500">92%</span>
+              <span className="text-xs text-lumiere-ink/60">希望・癒し</span>
             </div>
           </StepCard>
         </div>
@@ -366,19 +367,15 @@ function PricingSection() {
             </Link>
           </article>
 
-          {/* 有料プラン */}
+          {/* 有料プラン（準備中） */}
           <article className="relative flex flex-col gap-5 rounded-3xl bg-lumiere-cta p-8 text-white shadow-card-lg">
-            <span className="absolute -top-3 right-6 rounded-full bg-lumiere-button px-4 py-1 text-[11px] font-medium tracking-wider shadow-glow">
-              おすすめ
+            <span className="absolute -top-3 right-6 rounded-full bg-white/20 px-4 py-1 text-[11px] font-medium tracking-wider text-white backdrop-blur">
+              Coming Soon
             </span>
             <header className="flex flex-col gap-2">
-              <h3 className="font-serif text-xl">有料鑑定プラン</h3>
-              <p className="font-serif text-3xl text-lumiere-rose-300">
-                {new Intl.NumberFormat("ja-JP", {
-                  style: "currency",
-                  currency: "JPY",
-                }).format(980)}
-                〜
+              <h3 className="font-serif text-xl">プレミアム鑑定（準備中）</h3>
+              <p className="text-sm text-white/70">
+                有料機能は現在準備中です
               </p>
             </header>
             <ul className="flex flex-col gap-3 text-sm text-white/85">
@@ -386,27 +383,24 @@ function PricingSection() {
                 <span aria-hidden className="mt-1 text-lumiere-rose-300">
                   ✦
                 </span>
-                詳細な鑑定全展開
+                より深いカード解釈
               </li>
               <li className="flex items-start gap-2">
                 <span aria-hidden className="mt-1 text-lumiere-rose-300">
                   ✦
                 </span>
-                相性・詳細鑑定対応
+                鑑定結果の保存・履歴
               </li>
               <li className="flex items-start gap-2">
                 <span aria-hidden className="mt-1 text-lumiere-rose-300">
                   ✦
                 </span>
-                保存・印刷・共有可
+                さらに多彩なスプレッド
               </li>
             </ul>
-            <Link
-              href="/reading/three"
-              className="mt-2 rounded-full bg-white py-3 text-center text-sm font-medium text-lumiere-purple-700 shadow-glow transition hover:bg-lumiere-pink-50"
-            >
-              有料鑑定を始める
-            </Link>
+            <p className="mt-2 rounded-full bg-white/15 py-3 text-center text-sm font-medium text-white/80 backdrop-blur">
+              リリースをお待ちください ✦
+            </p>
           </article>
         </div>
       </div>
@@ -418,11 +412,11 @@ function FAQSection() {
   const faqs = [
     {
       q: "本当に無料で試せますか？",
-      a: "はい、無料プランで基本的な鑑定をお試しいただけます。登録不要のお試し体験もご用意しております。気軽にカードからのヒントをお楽しみください。",
+      a: "はい、現在はすべての機能を無料でご利用いただけます。登録不要、すぐにカードからのヒントをお楽しみください。",
     },
     {
       q: "会員登録は必要ですか？",
-      a: "1枚引き・3枚スプレッドの基本鑑定は登録不要で体験いただけます。鑑定履歴の保存や有料鑑定をご利用の際は、メールアドレスでの登録をお願いしております。",
+      a: "現在は登録不要で、すべての機能を無料でご利用いただけます。鑑定履歴の保存・有料機能などは今後のアップデートで順次お届け予定です。",
     },
     {
       q: "結果はどのくらいで表示されますか？",
