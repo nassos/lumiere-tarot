@@ -27,6 +27,7 @@
   h2,
   h3 {
     font-family: var(--font-cormorant), var(--font-noto-serif-jp), serif;
+    font-variant-numeric: lining-nums proportional-nums;
     letter-spacing: 0.02em;
     color: #2f2350;
   }

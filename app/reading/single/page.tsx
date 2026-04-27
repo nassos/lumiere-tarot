@@ -102,11 +102,11 @@ export default function SingleReadingPage() {
       {phase === "result" && drawn && (
         <section className="flex flex-col gap-6">
           {question && (
-            <div className="rounded-2xl border border-lumiere-lavender-100 bg-white/80 p-4 text-sm text-lumiere-ink/85 shadow-card">
-              <span className="mr-2 text-xs uppercase tracking-widest text-lumiere-rose-500">
+            <div className="flex flex-col gap-1.5 rounded-2xl border border-lumiere-lavender-100 bg-white/80 p-4 text-sm text-lumiere-ink/85 shadow-card">
+              <span className="text-[0.7rem] uppercase tracking-[0.22em] text-lumiere-rose-500">
                 あなたの問い
               </span>
-              {question}
+              <p className="leading-relaxed">{question}</p>
             </div>
           )}
           <div className="lumiere-anim-heart">
