@@ -44,7 +44,10 @@ export default function TermsPage() {
           </p>
         </section>
 
-        <p className="text-xs text-lumiere-mute">最終更新日: 2026-04-27</p>
+        <p className="text-xs text-lumiere-mute">
+          最終更新日:{" "}
+          <time dateTime="2026-04-27">2026-04-27</time>
+        </p>
       </article>
     </div>
   );

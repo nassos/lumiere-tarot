@@ -20,7 +20,7 @@ function Hero() {
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-8 md:py-24">
         <div className="flex flex-col gap-7">
           <span className="lumiere-divider">Lumière Tarot</span>
-          <h1 className="font-serif text-5xl leading-tight text-lumiere-ink md:text-6xl">
+          <h1 className="text-balance font-serif text-5xl leading-tight text-lumiere-ink md:text-6xl">
             恋の迷いに、
             <br />
             タロットがそっと
@@ -37,9 +37,13 @@ function Hero() {
               href="/reading/single"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-lumiere-button px-8 py-3.5 text-sm font-medium text-white shadow-glow transition hover:opacity-95"
             >
-              <span className="text-lumiere-gold/90">✦</span>
+              <span aria-hidden className="text-lumiere-gold/90">
+                ✦
+              </span>
               1枚引きで試す
-              <span className="text-lumiere-gold/90">✦</span>
+              <span aria-hidden className="text-lumiere-gold/90">
+                ✦
+              </span>
             </Link>
             <Link
               href="/reading/three"
@@ -69,7 +73,10 @@ function HeroVisual() {
 
       {/* 中央のカード（プレビュー） */}
       <article className="relative z-10 flex h-[420px] w-60 flex-col items-center justify-between rounded-3xl border border-lumiere-lavender-200 bg-white p-6 shadow-card-lg">
-        <div className="flex w-full items-center justify-between text-[10px] uppercase tracking-widest text-lumiere-gold">
+        <div
+          aria-hidden
+          className="flex w-full items-center justify-between text-[10px] uppercase tracking-widest text-lumiere-gold"
+        >
           <span>✦ Lumière</span>
           <span>11:24</span>
         </div>
@@ -128,7 +135,10 @@ function ProblemSection() {
               key={p.title}
               className="flex flex-col items-center gap-4 rounded-2xl border border-lumiere-lavender-100 bg-white px-4 py-7 text-center shadow-card"
             >
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-lumiere-pink-100 font-serif text-2xl text-lumiere-rose-500">
+              <span
+                aria-hidden
+                className="flex h-14 w-14 items-center justify-center rounded-full bg-lumiere-pink-100 font-serif text-2xl text-lumiere-rose-500"
+              >
                 {p.icon}
               </span>
               <span className="whitespace-pre-line text-sm font-medium text-lumiere-ink">
@@ -184,7 +194,10 @@ function FeatureSection() {
               key={f.title}
               className="flex flex-col gap-5 rounded-3xl border border-lumiere-lavender-100 bg-lumiere-card-feature p-7 shadow-card"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-lumiere-lavender-100 font-serif text-xl text-lumiere-purple-600">
+              <span
+                aria-hidden
+                className="flex h-12 w-12 items-center justify-center rounded-2xl bg-lumiere-lavender-100 font-serif text-xl text-lumiere-purple-600"
+              >
                 {f.icon}
               </span>
               <h3 className="font-serif text-xl text-lumiere-ink">{f.title}</h3>
@@ -327,15 +340,21 @@ function PricingSection() {
             </header>
             <ul className="flex flex-col gap-3 text-sm text-lumiere-ink/75">
               <li className="flex items-start gap-2">
-                <span className="mt-1 text-lumiere-gold">✦</span>
+                <span aria-hidden className="mt-1 text-lumiere-gold">
+                  ✦
+                </span>
                 お試し鑑定
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-1 text-lumiere-gold">✦</span>
+                <span aria-hidden className="mt-1 text-lumiere-gold">
+                  ✦
+                </span>
                 一部機能利用可
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-1 text-lumiere-gold">✦</span>
+                <span aria-hidden className="mt-1 text-lumiere-gold">
+                  ✦
+                </span>
                 まずは気軽に体験
               </li>
             </ul>
@@ -354,19 +373,31 @@ function PricingSection() {
             </span>
             <header className="flex flex-col gap-2">
               <h3 className="font-serif text-xl">有料鑑定プラン</h3>
-              <p className="font-serif text-3xl text-lumiere-rose-300">¥980〜</p>
+              <p className="font-serif text-3xl text-lumiere-rose-300">
+                {new Intl.NumberFormat("ja-JP", {
+                  style: "currency",
+                  currency: "JPY",
+                }).format(980)}
+                〜
+              </p>
             </header>
             <ul className="flex flex-col gap-3 text-sm text-white/85">
               <li className="flex items-start gap-2">
-                <span className="mt-1 text-lumiere-rose-300">✦</span>
+                <span aria-hidden className="mt-1 text-lumiere-rose-300">
+                  ✦
+                </span>
                 詳細な鑑定全展開
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-1 text-lumiere-rose-300">✦</span>
+                <span aria-hidden className="mt-1 text-lumiere-rose-300">
+                  ✦
+                </span>
                 相性・詳細鑑定対応
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-1 text-lumiere-rose-300">✦</span>
+                <span aria-hidden className="mt-1 text-lumiere-rose-300">
+                  ✦
+                </span>
                 保存・印刷・共有可
               </li>
             </ul>
@@ -421,12 +452,18 @@ function FAQSection() {
             >
               <summary className="flex cursor-pointer items-center justify-between gap-4 list-none">
                 <div className="flex items-center gap-3 text-sm font-medium text-lumiere-ink">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-lumiere-rose-400 text-[11px] font-semibold text-white">
+                  <span
+                    aria-hidden
+                    className="flex h-6 w-6 items-center justify-center rounded-full bg-lumiere-rose-400 text-[11px] font-semibold text-white"
+                  >
                     Q
                   </span>
                   {f.q}
                 </div>
-                <span className="text-lumiere-mute transition group-open:rotate-45">
+                <span
+                  aria-hidden
+                  className="text-lumiere-mute transition group-open:rotate-45"
+                >
                   +
                 </span>
               </summary>
@@ -457,9 +494,13 @@ function FinalCTASection() {
           href="/reading/single"
           className="inline-flex items-center gap-2 rounded-full bg-lumiere-button px-12 py-4 text-base font-medium shadow-glow transition hover:opacity-95"
         >
-          <span className="text-lumiere-gold">✦</span>
+          <span aria-hidden className="text-lumiere-gold">
+            ✦
+          </span>
           今すぐ占う
-          <span className="text-lumiere-gold">✦</span>
+          <span aria-hidden className="text-lumiere-gold">
+            ✦
+          </span>
         </Link>
         <p className="text-xs text-white/60">
           ※やさしく寄り添う、恋愛特化のタロット鑑定サービスです

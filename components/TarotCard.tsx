@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import type { DrawnCard } from "@/lib/draw";
 
@@ -110,13 +111,13 @@ function CardArt({
       </div>
 
       {imageOk && (
-        <img
+        <Image
           src={`/cards/${card.image}`}
-          alt={card.nameJa}
-          loading="lazy"
-          decoding="async"
+          alt=""
+          fill
+          sizes="(max-width: 768px) 144px, 224px"
           onError={() => setImageOk(false)}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="object-cover"
         />
       )}
 

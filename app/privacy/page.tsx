@@ -35,7 +35,10 @@ export default function PrivacyPage() {
           <p>本ポリシーに関するお問い合わせは、運営者までご連絡ください。</p>
         </section>
 
-        <p className="text-xs text-lumiere-mute">最終更新日: 2026-04-27</p>
+        <p className="text-xs text-lumiere-mute">
+          最終更新日:{" "}
+          <time dateTime="2026-04-27">2026-04-27</time>
+        </p>
       </article>
     </div>
   );

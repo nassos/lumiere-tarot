@@ -86,9 +86,9 @@ export default function SingleReadingPage() {
           <button
             type="button"
             onClick={handleDraw}
-            className="rounded-full bg-lumiere-button px-8 py-3 font-medium text-white shadow-glow transition hover:opacity-95"
+            className="rounded-full bg-lumiere-button px-8 py-3 font-medium text-white shadow-glow transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lumiere-purple-400 focus-visible:ring-offset-2"
           >
-            ✦ カードを引く ✦
+            <span aria-hidden>✦ </span>カードを引く<span aria-hidden> ✦</span>
           </button>
         </section>
       )}
@@ -150,8 +150,11 @@ function ShufflingStage() {
           <CardBack />
         </div>
       </div>
-      <p className="text-sm tracking-widest text-lumiere-rose-500">
-        ✦ シャッフル中… ✦
+      <p
+        aria-live="polite"
+        className="text-sm tracking-widest text-lumiere-rose-500"
+      >
+        <span aria-hidden>✦ </span>シャッフル中…<span aria-hidden> ✦</span>
       </p>
     </section>
   );
@@ -188,7 +191,10 @@ function RevealingStage({
           />
         </div>
       </div>
-      <p className="text-sm tracking-widest text-lumiere-rose-500">
+      <p
+        aria-live="polite"
+        className="text-sm tracking-widest text-lumiere-rose-500"
+      >
         {flipped ? "カードが選ばれました" : "カードを置いています…"}
       </p>
     </section>

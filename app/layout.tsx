@@ -74,7 +74,9 @@ function SiteHeader() {
           href="/"
           className="flex items-center gap-2 font-serif text-lumiere-ink"
         >
-          <span className="text-lumiere-gold">✦</span>
+          <span aria-hidden className="text-lumiere-gold">
+            ✦
+          </span>
           <span className="text-xl font-semibold tracking-wider">
             Lumière Tarot
           </span>
