@@ -37,7 +37,18 @@ export default function AboutPage() {
           <li>
             AI で個別の解釈を読む: カードを引いたあとに表示されるボタンから、あなたの問いに沿った個別解釈を生成します。
           </li>
+          <li>
+            結果の共有: AI 解釈の生成後に表示される共有ボタンから、結果ページの URL を SNS にシェアしたり画像として保存したりできます。
+          </li>
         </ul>
+        <p className="mt-3 text-xs text-lumiere-mute">
+          ※ 質問テキストには氏名や連絡先など機微な情報を入れないでください。詳しくは
+          {" "}
+          <a href="/privacy" className="text-lumiere-purple-700 underline">
+            プライバシーポリシー
+          </a>
+          をご確認ください。
+        </p>
       </section>
     </div>
   );
