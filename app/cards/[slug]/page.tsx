@@ -25,14 +25,14 @@ export async function generateMetadata({
   const card = findCardBySlug(slug);
   if (!card) return { title: "カードが見つかりません" };
 
-  const description = `${card.nameJa}（${card.name}）の意味とキーワード、正位置・逆位置の解釈をやさしい言葉でお届けします。${card.keywordsJa.join("・")}`;
+  const description = `${card.nameJa}（${card.name}）の意味と恋愛での解釈。正位置・逆位置のメッセージを、Lumière Tarot がやさしい言葉でお届けします。${card.keywordsJa.join("・")}`;
 
   return {
-    title: `${card.nameJa}（${card.name}）の意味`,
+    title: `${card.nameJa}（${card.name}）の意味と恋愛での解釈`,
     description,
     alternates: { canonical: `/cards/${slug}` },
     openGraph: {
-      title: `${card.nameJa}（${card.name}）の意味 | Lumière Tarot`,
+      title: `${card.nameJa}（${card.name}）の意味と恋愛での解釈 | Lumière Tarot`,
       description,
       images: [{ url: `/cards/${card.image}` }],
       type: "article",
@@ -117,6 +117,41 @@ export default async function CardDetailPage({
         </h2>
         <p className="text-base leading-relaxed text-lumiere-ink/85">
           {card.reversed}
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-5 rounded-3xl border border-lumiere-rose-300/60 bg-gradient-to-br from-lumiere-pink-50 via-white to-lumiere-lavender-50 p-7 shadow-card">
+        <header className="flex items-center gap-2">
+          <span aria-hidden className="text-xl">💗</span>
+          <h2 className="font-serif text-2xl text-lumiere-ink">
+            {card.nameJa}の恋愛での意味
+          </h2>
+        </header>
+
+        <div className="flex flex-col gap-3 rounded-2xl bg-white/85 p-5 shadow-card">
+          <h3 className="text-xs uppercase tracking-[0.22em] text-lumiere-rose-500">
+            正位置 · 恋愛
+          </h3>
+          <p className="text-base leading-relaxed text-lumiere-ink/85">
+            {card.loveUpright}
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-3 rounded-2xl bg-white/85 p-5 shadow-card">
+          <h3 className="text-xs uppercase tracking-[0.22em] text-lumiere-rose-500">
+            逆位置 · 恋愛
+          </h3>
+          <p className="text-base leading-relaxed text-lumiere-ink/85">
+            {card.loveReversed}
+          </p>
+        </div>
+
+        <p className="text-xs text-lumiere-mute">
+          ※ 解釈は娯楽目的でのご提供です。
+          <a href="/terms" className="ml-1 underline hover:text-lumiere-purple-700">
+            利用規約
+          </a>
+          をご確認のうえお楽しみください。
         </p>
       </section>
 
