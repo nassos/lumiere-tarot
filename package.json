@@ -15,6 +15,9 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.91.1",
     "@next/third-parties": "^16.2.4",
+    "@supabase/supabase-js": "^2.105.0",
+    "html-to-image": "^1.11.13",
+    "nanoid": "^5.1.9",
     "next": "15.1.6",
     "openai": "^6.34.0",
     "react": "19.0.0",

@@ -2,6 +2,13 @@ import OpenAI from "openai";
 import { NextResponse, type NextRequest } from "next/server";
 import { buildOpenAIRequest, type DrawnCardInput } from "@/lib/prompt";
 import { ALL_CARDS } from "@/lib/cards";
+import {
+  getClientIp,
+  getDailyCount,
+  getLimit,
+  hashIp,
+  recordAttempt,
+} from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,6 +19,7 @@ const BASE_URL = process.env.OPENAI_BASE_URL;
 const MAX_OUTPUT_TOKENS = 800;
 const MAX_QUESTION_LEN = 200;
 const VALID_ORIENTATIONS = new Set(["upright", "reversed"]);
+const ATTEMPTS_TABLE = "interpret_attempts";
 
 type ParsedBody = {
   question: string;
@@ -74,6 +82,22 @@ export async function POST(req: NextRequest) {
   if ("error" in parsed) {
     return NextResponse.json({ error: parsed.error }, { status: 400 });
   }
+
+  const ipHash = hashIp(getClientIp(req));
+  const limit = getLimit("LUMIERE_INTERPRET_RATE_LIMIT", 15);
+  const used = await getDailyCount(ATTEMPTS_TABLE, ipHash);
+  if (used >= limit) {
+    return NextResponse.json(
+      { error: "rate limit exceeded" },
+      { status: 429 },
+    );
+  }
+
+  // 試行を記録（fire-and-forget でもよいが、後続レート制限の正確性のため await）
+  await recordAttempt(ATTEMPTS_TABLE, {
+    ip_hash: ipHash,
+    spread: parsed.spread,
+  });
 
   const { messages } = buildOpenAIRequest(parsed);
   const client = new OpenAI({

@@ -5,8 +5,10 @@ import { useEffect, useState } from "react";
 import { AiInterpretation } from "@/components/AiInterpretation";
 import { CardBack } from "@/components/CardBack";
 import { CardFlipper } from "@/components/CardFlipper";
+import { ShareBar } from "@/components/ShareBar";
 import { TarotCard, TarotCardFace } from "@/components/TarotCard";
 import { drawCards, THREE_CARD_POSITIONS, type DrawnCard } from "@/lib/draw";
+import { buildShareText } from "@/lib/share-text";
 
 type Phase = "idle" | "shuffling" | "revealing" | "result";
 
@@ -21,10 +23,12 @@ export default function ThreeCardReadingPage() {
   const [drawn, setDrawn] = useState<DrawnCard[] | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [flipped, setFlipped] = useState<boolean[]>([false, false, false]);
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
 
   function handleDraw() {
     setDrawn(null);
     setFlipped([false, false, false]);
+    setShareUrl(null);
     setPhase("shuffling");
 
     setTimeout(() => {
@@ -36,8 +40,37 @@ export default function ThreeCardReadingPage() {
   function handleReset() {
     setDrawn(null);
     setQuestion("");
+    setShareUrl(null);
     setPhase("idle");
     setFlipped([false, false, false]);
+  }
+
+  async function handleAiComplete(text: string) {
+    if (!drawn) return;
+    try {
+      const resp = await fetch("/api/readings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question,
+          spread: "three",
+          drawn: drawn.map((d) => ({
+            cardId: d.card.id,
+            orientation: d.orientation,
+          })),
+          aiInterpretation: text,
+        }),
+      });
+      if (!resp.ok) return;
+      const data = (await resp.json()) as { url?: string };
+      if (data.url) {
+        const origin =
+          typeof window !== "undefined" ? window.location.origin : "";
+        setShareUrl(`${origin}${data.url}`);
+      }
+    } catch {
+      // 保存失敗は静かに無視
+    }
   }
 
   useEffect(() => {
@@ -121,32 +154,50 @@ export default function ThreeCardReadingPage() {
               <p className="leading-relaxed">{question}</p>
             </div>
           )}
-          <div className="grid gap-4 md:grid-cols-3">
-            {drawn.map((d, i) => {
-              const pos = THREE_CARD_POSITIONS[i];
-              return (
-                <div
-                  key={`${pos.key}-${d.card.id}-${d.orientation}`}
-                  className="lumiere-anim-heart"
-                  style={{ animationDelay: `${i * 0.15}s` }}
-                >
-                  <TarotCard
-                    drawn={d}
-                    positionLabel={pos.labelJa}
-                    positionDescription={pos.description}
-                  />
-                </div>
-              );
-            })}
+          <div id="result-block" className="flex flex-col gap-6">
+            <div className="grid gap-4 md:grid-cols-3">
+              {drawn.map((d, i) => {
+                const pos = THREE_CARD_POSITIONS[i];
+                return (
+                  <div
+                    key={`${pos.key}-${d.card.id}-${d.orientation}`}
+                    className="lumiere-anim-heart"
+                    style={{ animationDelay: `${i * 0.15}s` }}
+                  >
+                    <TarotCard
+                      drawn={d}
+                      positionLabel={pos.labelJa}
+                      positionDescription={pos.description}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+            <AiInterpretation
+              spread="three"
+              question={question}
+              drawn={drawn.map((d) => ({
+                cardId: d.card.id,
+                orientation: d.orientation,
+              }))}
+              onComplete={handleAiComplete}
+            />
           </div>
-          <AiInterpretation
-            spread="three"
-            question={question}
-            drawn={drawn.map((d) => ({
-              cardId: d.card.id,
-              orientation: d.orientation,
-            }))}
-          />
+          {shareUrl && (
+            <ShareBar
+              shareUrl={shareUrl}
+              shareText={buildShareText({
+                spread: "three",
+                question,
+                drawn: drawn.map((d) => ({
+                  cardId: d.card.id,
+                  orientation: d.orientation,
+                })),
+                shareUrl,
+              })}
+              resultElementId="result-block"
+            />
+          )}
           <div className="flex flex-wrap gap-3">
             <button
               type="button"

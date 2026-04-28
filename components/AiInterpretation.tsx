@@ -9,11 +9,17 @@ type Props = {
   spread: "single" | "three";
   question: string;
   drawn: DrawnInput[];
+  onComplete?: (text: string) => void;
 };
 
 type Status = "idle" | "streaming" | "done" | "error";
 
-export function AiInterpretation({ spread, question, drawn }: Props) {
+export function AiInterpretation({
+  spread,
+  question,
+  drawn,
+  onComplete,
+}: Props) {
   const [status, setStatus] = useState<Status>("idle");
   const [text, setText] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -28,6 +34,7 @@ export function AiInterpretation({ spread, question, drawn }: Props) {
     setText("");
     setErrorMsg(null);
 
+    let accumulated = "";
     try {
       const resp = await fetch("/api/interpret", {
         method: "POST",
@@ -48,9 +55,12 @@ export function AiInterpretation({ spread, question, drawn }: Props) {
       while (true) {
         const { value, done } = await reader.read();
         if (done) break;
-        setText((prev) => prev + decoder.decode(value, { stream: true }));
+        const chunk = decoder.decode(value, { stream: true });
+        accumulated += chunk;
+        setText((prev) => prev + chunk);
       }
       setStatus("done");
+      if (accumulated.trim()) onComplete?.(accumulated);
     } catch (err) {
       if ((err as { name?: string })?.name === "AbortError") return;
       setStatus("error");
