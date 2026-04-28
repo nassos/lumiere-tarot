@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/cards`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/reading/single`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/reading/three`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/diagnose`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/about`, lastModified, changeFrequency: "yearly", priority: 0.5 },
     { url: `${BASE_URL}/terms`, lastModified, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE_URL}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.3 },
@@ -25,5 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...cardRoutes];
+  const diagnoseResultRoutes: MetadataRoute.Sitemap = ALL_CARDS.map((card) => ({
+    url: `${BASE_URL}/diagnose/result/${cardSlug(card)}`,
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...cardRoutes, ...diagnoseResultRoutes];
 }
